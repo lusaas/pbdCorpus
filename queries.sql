@@ -21,26 +21,37 @@ FROM vw_entrevistados
 GROUP BY faixa_etaria
 ORDER BY faixa_etaria;
 
--- seleciona todas as etapas com suas informações, incluindo modalidade (individual ou dupla) e nomes dos entrevistados
+-- seleciona todas as etapas com seus respectivos entrevistados, incluindo informações sobre a entrevista e o andamento da etapa (individual)
 
 SELECT
-    et.id AS id_etapa,
+    v.id AS id_etapa,
     e.codigo AS codigo_entrevista,
     e.dia AS data_entrevista,
-    et.tipo AS tipo_etapa,
-    et.andamento,
-    et.video,
-    CASE
-        WHEN et.cpf_entrevistado2 IS NOT NULL THEN 'Dupla'
-        ELSE 'Individual'
-    END AS modalidade,
+    v.tipo AS tipo_etapa,
+    v.andamento,
+    v.video,
+    CONCAT_WS(' ', ent1.pnome, ent1.mnome, ent1.unome) AS entrevistado
+FROM vw_etapa_individual v
+JOIN entrevista e ON v.codigo_entrevista = e.codigo
+JOIN entrevistado ent1 ON v.cpf_entrevistado = ent1.cpf
+ORDER BY v.id;
+
+-- seleciona todas as etapas com seus respectivos entrevistados, incluindo informações sobre a entrevista e o andamento da etapa (para etapas com dois entrevistados)
+
+SELECT
+    v.id AS id_etapa,
+    e.codigo AS codigo_entrevista,
+    e.dia AS data_entrevista,
+    v.tipo AS tipo_etapa,
+    v.andamento,
+    v.video,
     CONCAT_WS(' ', ent1.pnome, ent1.mnome, ent1.unome) AS entrevistado1,
     CONCAT_WS(' ', ent2.pnome, ent2.mnome, ent2.unome) AS entrevistado2
-FROM etapa et
-JOIN entrevista e ON et.codigo_entrevista = e.codigo
-JOIN entrevistado ent1 ON et.cpf_entrevistado1 = ent1.cpf
-LEFT JOIN entrevistado ent2 ON et.cpf_entrevistado2 = ent2.cpf
-ORDER BY et.id;
+FROM vw_etapa_dupla v
+JOIN entrevista e ON v.codigo_entrevista = e.codigo
+JOIN entrevistado ent1 ON v.cpf_entrevistado1 = ent1.cpf
+JOIN entrevistado ent2 ON v.cpf_entrevistado2 = ent2.cpf
+ORDER BY v.id;
 
 -- seleciona a quantidade de etapas por andamento (CONCLUÍDA/~CONCLUÍDA) e por tipo (Conversação, Narrativa, Entrevista, Vocabulário)
 

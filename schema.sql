@@ -162,3 +162,15 @@ SELECT
     et.fase
 FROM entrevistado e
 JOIN entrevista et ON e.codigo_entrevista = et.codigo;
+
+-- view para exibir as etapas individuais e duplas separadamente
+
+CREATE OR REPLACE VIEW vw_etapa_individual AS
+SELECT id, codigo_entrevista, tipo, andamento, video, cpf_entrevistado1 AS cpf_entrevistado
+FROM etapa
+WHERE cpf_entrevistado2 IS NULL;
+
+CREATE OR REPLACE VIEW vw_etapa_dupla AS
+SELECT id, codigo_entrevista, tipo, andamento, video, cpf_entrevistado1, cpf_entrevistado2
+FROM etapa
+WHERE cpf_entrevistado2 IS NOT NULL;

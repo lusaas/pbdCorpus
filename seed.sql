@@ -17,7 +17,7 @@ INSERT INTO bolsista (matricula, pnome, mnome, unome, curso, editor, anotador, e
 INSERT INTO entrevista (codigo, fase, dia, cpf_entrevistador) VALUES
 (1, 'EDITADO', '2026-01-15', '000.111.222-33'),
 (2, 'EDIÇÃO', '2026-02-20', '000.111.222-33'),
-(3, 'EDIÇÃO', '2026-03-10', '444.555.666-77'),
+(3, 'GRAVADO', '2026-03-10', '444.555.666-77'),
 (4, 'EDITADO', '2026-04-01', '000.111.222-33');
 
 INSERT INTO entrevistado (CPF, pnome, mnome, unome, datanasc, codigo_entrevista) VALUES
