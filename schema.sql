@@ -1,4 +1,4 @@
-DROP VIEW IF EXISTS vw_entrevistados;
+DROP VIEW IF EXISTS vw_entrevistados, vw_etapa_individual, vw_etapa_dupla;
 DROP TABLE IF EXISTS anota, edita, etapa, entrevistado, entrevista, entrevistador, bolsista CASCADE;
 
 CREATE TABLE entrevistador (
